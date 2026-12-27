@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="day" data-skin="classic">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>FitCastle – Trainiere. Sammle. Baue deine Burg.</title>
+  <meta name="description" content="FitCastle: Fitness-App mit City-Building-Gamification. Echter Sport liefert Rohstoffe für deine Fantasy-Siedlung.">
+  <meta name="theme-color" content="#2e6b34">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <img class="logo" src="assets/icon.svg" alt="" width="42" height="42">
+      <div class="brand-text">
+        <h1>FitCastle</h1>
+        <p id="tagline" class="tagline"></p>
+      </div>
+    </div>
+    <div class="header-stats">
+      <div class="level-box">
+        <span id="tier-label" class="tier-label"></span>
+        <span id="level-label" class="level-label"></span>
+        <div class="xp-bar" aria-hidden="true"><div id="xp-fill" class="xp-fill"></div></div>
+      </div>
+      <div id="streak-box" class="streak-box" title=""></div>
+    </div>
+  </header>
+
+  <div id="resource-bar" class="resource-bar" role="status" aria-live="polite"></div>
+
+  <main>
+    <section id="view-map" class="view">
+      <div id="map-wrap" class="map-wrap"></div>
+      <p id="map-hint" class="hint"></p>
+      <div id="next-goal" class="card next-goal"></div>
+    </section>
+
+    <section id="view-build" class="view" hidden>
+      <h2 id="build-title"></h2>
+      <p id="build-intro" class="intro"></p>
+      <div id="build-list" class="build-list"></div>
+      <h2 id="skins-title"></h2>
+      <div id="skin-list" class="skin-list"></div>
+    </section>
+
+    <section id="view-activity" class="view" hidden>
+      <h2 id="activity-title"></h2>
+      <p id="activity-intro" class="intro"></p>
+      <p id="simulation-note" class="note"></p>
+
+      <h3 id="choose-sport"></h3>
+      <div id="sport-grid" class="sport-grid"></div>
+
+      <h3 id="intensity-label"></h3>
+      <div id="intensity-row" class="segmented"></div>
+
+      <div class="card activity-card">
+        <div class="timer-row">
+          <div>
+            <div class="timer-label" id="duration-label"></div>
+            <div id="timer" class="timer">00:00</div>
+          </div>
+          <div>
+            <div class="timer-label" id="pace-label"></div>
+            <div id="pace" class="pace">–</div>
+          </div>
+        </div>
+        <div class="yield-label" id="live-yield-label"></div>
+        <div id="live-yield" class="yield-row"></div>
+        <div class="activity-buttons">
+          <button id="btn-start" class="btn primary"></button>
+          <button id="btn-pause" class="btn" hidden></button>
+          <button id="btn-finish" class="btn primary" hidden></button>
+          <button id="btn-cancel" class="btn ghost" hidden></button>
+        </div>
+        <button id="btn-simulate" class="btn ghost small"></button>
+        <p id="today-earned" class="hint"></p>
+      </div>
+
+      <div class="card">
+        <h3 id="formula-title"></h3>
+        <p id="formula-text" class="intro"></p>
+      </div>
+    </section>
+
+    <section id="view-settings" class="view" hidden>
+      <h2 id="settings-title"></h2>
+      <div class="card">
+        <h3 id="language-label"></h3>
+        <div class="segmented" id="language-row">
+          <button class="seg" data-lang="de">Deutsch</button>
+          <button class="seg" data-lang="en">English</button>
+        </div>
+        <h3 id="theme-label"></h3>
+        <div class="segmented" id="theme-row">
+          <button class="seg" data-theme-btn="day">☀️ <span data-i18n="dayMode"></span></button>
+          <button class="seg" data-theme-btn="night">🌙 <span data-i18n="nightMode"></span></button>
+        </div>
+      </div>
+      <div class="card">
+        <h3 id="about-title"></h3>
+        <p id="about-text" class="intro"></p>
+      </div>
+      <div class="card danger">
+        <h3 id="reset-title"></h3>
+        <p id="reset-text" class="intro"></p>
+        <button id="btn-reset" class="btn danger-btn"></button>
+      </div>
+    </section>
+  </main>
+
+  <nav class="tab-bar" aria-label="FitCastle">
+    <button class="tab active" data-view="map"><span class="tab-icon">🗺️</span><span data-i18n="tabMap"></span></button>
+    <button class="tab" data-view="build"><span class="tab-icon">🏰</span><span data-i18n="tabBuild"></span></button>
+    <button class="tab" data-view="activity"><span class="tab-icon">🏃</span><span data-i18n="tabActivity"></span></button>
+    <button class="tab" data-view="settings"><span class="tab-icon">⚙️</span><span data-i18n="tabSettings"></span></button>
+  </nav>
+
+  <div id="modal-backdrop" class="modal-backdrop" hidden>
+    <div class="modal" role="dialog" aria-modal="true">
+      <h2 id="modal-title"></h2>
+      <div id="modal-body"></div>
+      <button id="modal-btn" class="btn primary"></button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
